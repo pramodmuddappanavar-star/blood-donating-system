@@ -1,0 +1,2415 @@
+file_name,type,lines,words,characters,title,headings,links,buttons,inputs,forms,script_tags,style_tags,functions,preview,full_text
+admin.html,html,58,592,3973,Hospital Portal | RaktSetu,4,7,5,1,0,2,0,0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""viewport"" content=""width=device-width, initial-scale=1""> <title>Hospital Portal | RaktSetu</title> <link rel=""preconnect"" href=""https://fonts.googleapis.com""> <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin> <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""> <link rel=""stylesheet"" href=""styles.css""> </head> <body> <","<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+  <title>Hospital Portal | RaktSetu</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet"">
+  <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+  <div class=""particles""></div>
+  <header class=""header"">
+    <a class=""brand"" href=""index.html""><span class=""brand-mark""><svg viewBox=""0 0 24 24"" fill=""currentColor""><path d=""M12 2C8 7.1 5 10.7 5 15a7 7 0 0 0 14 0c0-4.3-3-7.9-7-13Z""/></svg></span>RaktSetu</a>
+    <nav class=""nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find Blood</a><a href=""hospitals.html"">Hospitals</a><a href=""register.html"">Donate</a><a href=""login.html"">Login</a></nav>
+    <a class=""bell"" href=""notifications.html""><i data-lucide=""bell""></i></a>
+    <button class=""mobile-toggle""><i data-lucide=""menu""></i></button>
+  </header>
+
+  <main class=""page"">
+    <div class=""page-head""><div><div class=""eyebrow"">Admin and hospital command</div><h1>Hospital Portal.</h1></div><span class=""badge"">Session timeout warning at 15 min inactivity</span></div>
+    <section class=""admin-metrics"">
+      <div class=""metric-card""><span>Total donors</span><strong>126k</strong></div>
+      <div class=""metric-card""><span>Blood stock</span><strong>9,186</strong></div>
+      <div class=""metric-card""><span>Pending requests</span><strong>42</strong></div>
+      <div class=""metric-card""><span>Recent donations</span><strong>316</strong></div>
+    </section>
+    <div class=""grid two"" style=""margin-top:18px"">
+      <section class=""glass-card"">
+        <h3>Update Blood Stock</h3>
+        <div class=""form-grid"">
+          <div class=""field""><label>Blood group</label><select><option>O-</option><option>O+</option><option>A+</option><option>B+</option><option>AB-</option></select></div>
+          <div class=""field""><label>Units</label><input type=""number"" value=""12""></div>
+          <button class=""btn primary field full"" data-toast=""Blood stock updated locally. Connect backend API for production audit logs."">Update stock</button>
+        </div>
+      </section>
+      <section class=""glass-card"">
+        <h3>Broadcast Notification</h3>
+        <div class=""form-grid"">
+          <div class=""field""><label>Target group</label><select><option>All O- donors in district</option><option>Eligible donors within 10 km</option></select></div>
+          <div class=""field""><label>Channel</label><select><option>WhatsApp + SMS</option><option>Email</option><option>Push</option></select></div>
+          <div class=""field full""><label>Message</label><textarea data-admin-message>Urgent O- blood needed at AIIMS Delhi. Please respond if available.</textarea></div>
+          <button class=""btn gold field full"" data-admin-broadcast>Send broadcast</button>
+          <p class=""chip field full"" data-admin-status>Broadcast gateway not connected</p>
+        </div>
+      </section>
+    </div>
+    <section class=""glass-card"" style=""margin-top:18px"">
+      <div class=""toolbar""><h3>Donor Management</h3><button class=""btn"" data-export-csv>Export CSV</button><button class=""btn"" data-export-pdf>Export PDF</button></div>
+      <div class=""table-wrap""><table><thead><tr><th>Name</th><th>Blood</th><th>District</th><th>Eligibility</th><th>Last contact</th></tr></thead><tbody><tr><td>Aarav Rao</td><td>O-</td><td>South Delhi</td><td><span class=""status"">Eligible</span></td><td>WhatsApp pending gateway</td></tr><tr><td>Meera Iyer</td><td>A+</td><td>Chennai</td><td><span class=""status red"">Deferred</span></td><td>Email service required</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <script src=""https://unpkg.com/lucide@latest""></script>
+  <script src=""app.js""></script>
+</body>
+</html>
+"
+app.js,js,744,3741,33849,,4,1,6,4,0,0,0,28,"const stateDistricts = { ""Andaman and Nicobar Islands"": [""South Andaman"", ""North and Middle Andaman"", ""Nicobar""], ""Andhra Pradesh"": [""Visakhapatnam"", ""Vijayawada"", ""Guntur""], ""Arunachal Pradesh"": [""Itanagar"", ""Tawang"", ""East Siang""], ""Assam"": [""Guwahati"", ""Dibrugarh"", ""Silchar""], ""Bihar"": [""Patna"", ""Gaya"", ""Muzaffarpur""], ""Chandigarh"": [""Chandigarh""], ""Chhattisgarh"": [""Raipur"", ""Bilaspur"", ""Durg""], ""Dadra and Nagar Haveli and Daman and Diu"": [""Daman"", ""Diu"", ""Silvassa""], ""Delhi"": [""Central Delhi","const stateDistricts = {
+  ""Andaman and Nicobar Islands"": [""South Andaman"", ""North and Middle Andaman"", ""Nicobar""],
+  ""Andhra Pradesh"": [""Visakhapatnam"", ""Vijayawada"", ""Guntur""],
+  ""Arunachal Pradesh"": [""Itanagar"", ""Tawang"", ""East Siang""],
+  ""Assam"": [""Guwahati"", ""Dibrugarh"", ""Silchar""],
+  ""Bihar"": [""Patna"", ""Gaya"", ""Muzaffarpur""],
+  ""Chandigarh"": [""Chandigarh""],
+  ""Chhattisgarh"": [""Raipur"", ""Bilaspur"", ""Durg""],
+  ""Dadra and Nagar Haveli and Daman and Diu"": [""Daman"", ""Diu"", ""Silvassa""],
+  ""Delhi"": [""Central Delhi"", ""New Delhi"", ""South Delhi""],
+  ""Goa"": [""North Goa"", ""South Goa""],
+  ""Gujarat"": [""Ahmedabad"", ""Surat"", ""Vadodara""],
+  ""Haryana"": [""Gurugram"", ""Faridabad"", ""Ambala""],
+  ""Himachal Pradesh"": [""Shimla"", ""Kangra"", ""Mandi""],
+  ""Jammu and Kashmir"": [""Srinagar"", ""Jammu"", ""Anantnag""],
+  ""Jharkhand"": [""Ranchi"", ""Jamshedpur"", ""Dhanbad""],
+  ""Karnataka"": [
+    ""Bagalkote"",
+    ""Ballari"",
+    ""Belagavi"",
+    ""Bengaluru Rural"",
+    ""Bengaluru Urban"",
+    ""Bidar"",
+    ""Chamarajanagar"",
+    ""Chikkaballapura"",
+    ""Chikkamagaluru"",
+    ""Chitradurga"",
+    ""Dakshina Kannada"",
+    ""Davanagere"",
+    ""Dharwad"",
+    ""Gadag"",
+    ""Hassan"",
+    ""Haveri"",
+    ""Kalaburagi"",
+    ""Kodagu"",
+    ""Kolar"",
+    ""Koppal"",
+    ""Mandya"",
+    ""Mysuru"",
+    ""Raichur"",
+    ""Ramanagara"",
+    ""Shivamogga"",
+    ""Tumakuru"",
+    ""Udupi"",
+    ""Uttara Kannada"",
+    ""Vijayanagara"",
+    ""Vijayapura"",
+    ""Yadgir""
+  ],
+  ""Kerala"": [""Kochi"", ""Thiruvananthapuram"", ""Kozhikode""],
+  ""Ladakh"": [""Leh"", ""Kargil""],
+  ""Lakshadweep"": [""Kavaratti"", ""Agatti"", ""Minicoy""],
+  ""Madhya Pradesh"": [""Bhopal"", ""Indore"", ""Jabalpur""],
+  ""Maharashtra"": [""Mumbai"", ""Pune"", ""Nagpur""],
+  ""Manipur"": [""Imphal East"", ""Imphal West"", ""Thoubal""],
+  ""Meghalaya"": [""East Khasi Hills"", ""West Garo Hills"", ""Ri Bhoi""],
+  ""Mizoram"": [""Aizawl"", ""Lunglei"", ""Champhai""],
+  ""Nagaland"": [""Kohima"", ""Dimapur"", ""Mokokchung""],
+  ""Odisha"": [""Bhubaneswar"", ""Cuttack"", ""Puri""],
+  ""Puducherry"": [""Puducherry"", ""Karaikal"", ""Mahe""],
+  ""Punjab"": [""Amritsar"", ""Ludhiana"", ""Patiala""],
+  ""Rajasthan"": [""Jaipur"", ""Jodhpur"", ""Udaipur""],
+  ""Sikkim"": [""Gangtok"", ""Namchi"", ""Gyalshing""],
+  ""Tamil Nadu"": [""Chennai"", ""Coimbatore"", ""Madurai""],
+  ""Telangana"": [""Hyderabad"", ""Warangal"", ""Rangareddy""],
+  ""Tripura"": [""West Tripura"", ""Gomati"", ""North Tripura""],
+  ""Uttar Pradesh"": [""Lucknow"", ""Noida"", ""Varanasi""],
+  ""Uttarakhand"": [""Dehradun"", ""Haridwar"", ""Nainital""],
+  ""West Bengal"": [""Kolkata"", ""Howrah"", ""Darjeeling""]
+};
+
+const hospitals = [
+  { name: ""AIIMS Blood Centre"", city: ""New Delhi"", state: ""Delhi"", type: ""Government"", contact: ""+91 11 2658 8500"", stock: ""Critical"", group: ""O-"", units: 2, lat: 28.5672, lng: 77.2100, hours: ""24x7"", rating: 4.9 },
+  { name: ""Tata Memorial Hospital"", city: ""Mumbai"", state: ""Maharashtra"", type: ""Trust"", contact: ""+91 22 2417 7000"", stock: ""Available"", group: ""A+"", units: 32, lat: 19.0048, lng: 72.8436, hours: ""8 AM - 8 PM"", rating: 4.8 },
+  { name: ""Narayana Health City"", city: ""Bengaluru"", state: ""Karnataka"", type: ""Private"", contact: ""+91 80 7122 2222"", stock: ""Low"", group: ""B+"", units: 8, lat: 12.8050, lng: 77.6950, hours: ""24x7"", rating: 4.7 },
+  { name: ""Victoria Hospital Blood Bank"", city: ""Bengaluru"", state: ""Karnataka"", type: ""Government"", contact: ""+91 80 2670 1150"", stock: ""Critical"", group: ""O-"", units: 3, lat: 12.9635, lng: 77.5739, hours: ""24x7"", rating: 4.6 },
+  { name: ""Rashtrotthana Blood Centre"", city: ""Bengaluru"", state: ""Karnataka"", type: ""Trust"", contact: ""+91 80 2661 2730"", stock: ""Available"", group: ""A+"", units: 28, lat: 12.9368, lng: 77.5828, hours: ""24x7"", rating: 4.8 },
+  { name: ""K R Hospital Blood Bank"", city: ""Mysuru"", state: ""Karnataka"", type: ""Government"", contact: ""+91 821 242 3300"", stock: ""Low"", group: ""B-"", units: 6, lat: 12.3153, lng: 76.6509, hours: ""24x7"", rating: 4.5 },
+  { name: ""KMC Hospital Blood Bank"", city: ""Mangaluru"", state: ""Karnataka"", type: ""Private"", contact: ""+91 824 244 5858"", stock: ""Available"", group: ""AB+"", units: 16, lat: 12.8698, lng: 74.8423, hours: ""24x7"", rating: 4.6 },
+  { name: ""KIMS Blood Bank"", city: ""Hubballi-Dharwad"", state: ""Karnataka"", type: ""Government"", contact: ""+91 836 237 0057"", stock: ""Available"", group: ""O+"", units: 22, lat: 15.3647, lng: 75.1240, hours: ""24x7"", rating: 4.5 },
+  { name: ""BIMS Blood Bank"", city: ""Belagavi"", state: ""Karnataka"", type: ""Government"", contact: ""+91 831 240 3126"", stock: ""Low"", group: ""A-"", units: 7, lat: 15.8497, lng: 74.4977, hours: ""24x7"", rating: 4.4 },
+  { name: ""Gulbarga Institute Blood Bank"", city: ""Kalaburagi"", state: ""Karnataka"", type: ""Government"", contact: ""+91 8472 247 505"", stock: ""Critical"", group: ""AB-"", units: 2, lat: 17.3297, lng: 76.8343, hours: ""24x7"", rating: 4.3 },
+  { name: ""District Hospital Blood Bank"", city: ""Shivamogga"", state: ""Karnataka"", type: ""Government"", contact: ""+91 8182 222 010"", stock: ""Available"", group: ""B+"", units: 14, lat: 13.9299, lng: 75.5681, hours: ""9 AM - 6 PM"", rating: 4.3 },
+  { name: ""District Hospital Blood Bank"", city: ""Ballari"", state: ""Karnataka"", type: ""Government"", contact: ""+91 8392 276 322"", stock: ""Low"", group: ""O+"", units: 9, lat: 15.1394, lng: 76.9214, hours: ""24x7"", rating: 4.2 },
+  { name: ""District Hospital Blood Bank"", city: ""Udupi"", state: ""Karnataka"", type: ""Government"", contact: ""+91 820 252 0555"", stock: ""Available"", group: ""A+"", units: 18, lat: 13.3409, lng: 74.7421, hours: ""9 AM - 6 PM"", rating: 4.4 },
+  { name: ""Apollo Main Hospital"", city: ""Chennai"", state: ""Tamil Nadu"", type: ""Private"", contact: ""+91 44 2829 0200"", stock: ""Available"", group: ""AB+"", units: 18, lat: 13.0632, lng: 80.2511, hours: ""24x7"", rating: 4.6 },
+  { name: ""PGIMER Blood Bank"", city: ""Chandigarh"", state: ""Punjab"", type: ""Government"", contact: ""+91 172 275 6565"", stock: ""Critical"", group: ""AB-"", units: 1, lat: 30.7649, lng: 76.7754, hours: ""24x7"", rating: 4.8 },
+  { name: ""Medanta Blood Bank"", city: ""Gurugram"", state: ""Haryana"", type: ""Private"", contact: ""+91 124 414 1414"", stock: ""Low"", group: ""O+"", units: 9, lat: 28.4396, lng: 77.0407, hours: ""9 AM - 9 PM"", rating: 4.5 }
+];
+
+const eraktKoshLiveUrl = ""https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/stockAvailability.cnt"";
+const smsApiEndpoint = window.RAKTSETU_SMS_API_ENDPOINT || """";
+let findMap = null;
+let findMapLayer = null;
+
+function normalizePhone(value) {
+  const cleaned = String(value || """").replace(/[^\d+]/g, """");
+  if (/^\+91\d{10}$/.test(cleaned)) return cleaned;
+  if (/^91\d{10}$/.test(cleaned)) return `+${cleaned}`;
+  if (/^\d{10}$/.test(cleaned)) return `+91${cleaned}`;
+  return """";
+}
+
+async function sendSms(to, message) {
+  const phone = normalizePhone(to);
+  if (!phone) {
+    return { ok: false, reason: ""Enter a valid 10-digit Indian mobile number."" };
+  }
+  if (!smsApiEndpoint) {
+    return {
+      ok: false,
+      reason: ""SMS gateway is not connected. Add a backend endpoint in window.RAKTSETU_SMS_API_ENDPOINT to send real SMS.""
+    };
+  }
+
+  try {
+    const response = await fetch(smsApiEndpoint, {
+      method: ""POST"",
+      headers: { ""Content-Type"": ""application/json"" },
+      body: JSON.stringify({ to: phone, message })
+    });
+    if (!response.ok) {
+      return { ok: false, reason: `SMS provider returned ${response.status}.` };
+    }
+    return { ok: true, reason: `SMS sent to ${phone}.` };
+  } catch (error) {
+    return { ok: false, reason: ""SMS request failed. Check the backend gateway and network."" };
+  }
+}
+
+function matchesText(hospital, text) {
+  const query = String(text || """").trim().toLowerCase();
+  if (!query) return true;
+  return [hospital.name, hospital.city, hospital.state, hospital.type, hospital.group, hospital.stock]
+    .join("" "")
+    .toLowerCase()
+    .includes(query);
+}
+
+function matchesDistrictOrCity(hospital, district) {
+  const value = String(district || """").toLowerCase();
+  if (!value) return true;
+  const city = hospital.city.toLowerCase();
+  const compactCity = city.replace(/[^a-z]/g, """");
+  const compactDistrict = value.replace(/[^a-z]/g, """");
+  if (city === value || city.includes(value) || value.includes(city)) return true;
+  if (compactCity.includes(compactDistrict) || compactDistrict.includes(compactCity)) return true;
+  if (value.includes(""bengaluru"") && city.includes(""bengaluru"")) return true;
+  if (value.includes(""dakshina kannada"") && city.includes(""mangaluru"")) return true;
+  if (value.includes(""dharwad"") && city.includes(""dharwad"")) return true;
+  return false;
+}
+
+function initChrome() {
+  const nav = document.querySelector("".nav"");
+  const toggle = document.querySelector("".mobile-toggle"");
+  if (toggle && nav) {
+    toggle.addEventListener(""click"", () => nav.classList.toggle(""open""));
+  }
+
+  document.querySelectorAll(""[data-lucide]"").length && window.lucide?.createIcons();
+
+  const particles = document.querySelector("".particles"");
+  if (particles && !particles.children.length) {
+    for (let i = 0; i < 34; i++) {
+      const cell = document.createElement(""span"");
+      cell.className = ""particle"";
+      cell.style.setProperty(""--size"", `${Math.floor(12 + Math.random() * 34)}px`);
+      cell.style.setProperty(""--x"", `${Math.random() * 100}%`);
+      cell.style.setProperty(""--drift"", `${Math.round((Math.random() - 0.5) * 220)}px`);
+      cell.style.setProperty(""--duration"", `${18 + Math.random() * 18}s`);
+      cell.style.setProperty(""--delay"", `${Math.random() * -28}s`);
+      particles.appendChild(cell);
+    }
+  }
+
+  document.querySelectorAll(""[data-toast]"").forEach((button) => {
+    button.addEventListener(""click"", () => showToast(button.dataset.toast));
+  });
+
+  document.querySelectorAll(""[data-open-live]"").forEach((button) => {
+    button.addEventListener(""click"", () => window.open(eraktKoshLiveUrl, ""_blank"", ""noopener""));
+  });
+
+  document.querySelectorAll(""[data-whatsapp-alert]"").forEach((button) => {
+    button.addEventListener(""click"", () => {
+      const text = encodeURIComponent(""URGENT: Blood needed near me. Please check verified availability and respond if you can help."");
+      window.open(`https://wa.me/?text=${text}`, ""_blank"", ""noopener"");
+    });
+  });
+}
+
+function initLogin() {
+  const form = document.querySelector(""[data-login-form]"");
+  if (!form) return;
+
+  const status = document.querySelector(""[data-login-status]"");
+  const mobileInput = document.querySelector(""[data-login-mobile]"");
+
+  form.addEventListener(""submit"", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const email = String(data.get(""email"") || """").trim();
+    const password = String(data.get(""password"") || """");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showToast(""Enter a valid email address."");
+      return;
+    }
+    if (password.length < 6) {
+      showToast(""Password must be at least 6 characters."");
+      return;
+    }
+
+    localStorage.setItem(""raktsetuSession"", JSON.stringify({
+      email,
+      loginAt: new Date().toISOString(),
+      remember: Boolean(data.get(""remember""))
+    }));
+    if (status) status.textContent = `Signed in as ${email}`;
+    showToast(""Login successful. Opening donor dashboard."");
+    setTimeout(() => {
+      window.location.href = ""dashboard.html"";
+    }, 700);
+  });
+
+  document.querySelector(""[data-login-otp]"")?.addEventListener(""click"", async () => {
+    const phone = normalizePhone(mobileInput?.value);
+    const result = await sendSms(phone, ""RaktSetu OTP: 482913. This code expires in 60 seconds."");
+    if (status) status.textContent = result.reason;
+    showToast(result.reason);
+  });
+
+  document.querySelector(""[data-forgot-password]"")?.addEventListener(""click"", () => {
+    const email = form.elements.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showToast(""Enter your registered email before requesting a reset link."");
+      return;
+    }
+    showToast(`Password reset link prepared for ${email}. Backend email service required to send it.`);
+  });
+}
+
+function showToast(message) {
+  let toast = document.querySelector("".toast"");
+  if (!toast) {
+    toast = document.createElement(""div"");
+    toast.className = ""toast"";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add(""show"");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => toast.classList.remove(""show""), 3200);
+}
+
+function animateCounters() {
+  document.querySelectorAll(""[data-count]"").forEach((el) => {
+    const target = Number(el.dataset.count);
+    const start = Math.max(0, target - Math.ceil(target * 0.18));
+    const duration = 1400;
+    const startTime = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const value = Math.floor(start + (target - start) * progress);
+      el.textContent = value.toLocaleString(""en-IN"");
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+function initRegister() {
+  const form = document.querySelector(""[data-register]"");
+  if (!form) return;
+  let step = 0;
+  const steps = [...document.querySelectorAll("".form-step"")];
+  const pills = [...document.querySelectorAll("".step-pill"")];
+  const update = () => {
+    steps.forEach((panel, i) => panel.classList.toggle(""active"", i === step));
+    pills.forEach((pill, i) => pill.classList.toggle(""active"", i <= step));
+    const summary = document.querySelector(""[data-summary]"");
+    if (summary && step === 3) {
+      const data = new FormData(form);
+      summary.innerHTML = [""fullName"", ""dob"", ""bloodGroup"", ""gender"", ""email"", ""mobile"", ""state"", ""district"", ""city"", ""lastDonation""]
+        .map((key) => `<div><strong>${key.replace(/([A-Z])/g, "" $1"")}</strong><br>${data.get(key) || ""Pending""}</div>`)
+        .join("""");
+    }
+  };
+
+  document.querySelectorAll(""[data-next]"").forEach((button) => button.addEventListener(""click"", () => {
+    if (!validateRegisterStep(form, steps[step], step)) return;
+    if (step === 1) showToast(""Verification email sent. OTP expires in 60 seconds."");
+    step = Math.min(steps.length - 1, step + 1);
+    update();
+  }));
+  document.querySelectorAll(""[data-prev]"").forEach((button) => button.addEventListener(""click"", () => {
+    step = Math.max(0, step - 1);
+    update();
+  }));
+  form.addEventListener(""submit"", (event) => {
+    event.preventDefault();
+    if (!validateRegisterStep(form, steps[step], step)) return;
+    const data = new FormData(form);
+    localStorage.setItem(""raktsetuRegisteredDonor"", JSON.stringify({
+      name: data.get(""fullName"") || """",
+      email: data.get(""email"") || """",
+      mobile: normalizePhone(data.get(""mobile"")),
+      bloodGroup: data.get(""bloodGroup"") || """",
+      city: data.get(""city"") || """",
+      state: data.get(""state"") || """",
+      registeredAt: new Date().toISOString()
+    }));
+    showToast(""Registration completed and saved locally."");
+    setTimeout(() => {
+      window.location.href = ""dashboard.html"";
+    }, 800);
+  });
+  updateStateDistricts();
+  update();
+}
+
+function validateRegisterStep(form, panel, step) {
+  const controls = [...panel.querySelectorAll(""input, select, textarea"")];
+  const invalid = controls.find((control) => !control.checkValidity());
+  if (invalid) {
+    invalid.reportValidity();
+    return false;
+  }
+
+  if (step === 0 && !form.querySelector('input[name=""bloodGroup""]:checked')) {
+    showToast(""Select your blood group."");
+    return false;
+  }
+
+  if (step === 1) {
+    const mobile = normalizePhone(form.elements.mobile?.value);
+    if (!mobile) {
+      showToast(""Enter a valid 10-digit Indian mobile number."");
+      form.elements.mobile?.focus();
+      return false;
+    }
+    if (form.elements.password?.value !== form.elements.confirmPassword?.value) {
+      showToast(""Password and confirm password must match."");
+      form.elements.confirmPassword?.focus();
+      return false;
+    }
+    const otp = [...panel.querySelectorAll("".otp-row input"")].map((input) => input.value).join("""");
+    if (!/^\d{6}$/.test(otp)) {
+      showToast(""Enter the 6-digit OTP."");
+      panel.querySelector("".otp-row input"")?.focus();
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function updateStateDistricts() {
+  document.querySelectorAll(""[data-state]"").forEach((stateEl) => {
+    if (stateEl.dataset.bound === ""true"") return;
+    stateEl.dataset.bound = ""true"";
+    const districtEl = document.querySelector(stateEl.dataset.state);
+    Object.keys(stateDistricts).forEach((state) => stateEl.add(new Option(state, state)));
+    const sync = () => {
+      if (!districtEl) return;
+      districtEl.innerHTML = '<option value="""">Select district</option>';
+      (stateDistricts[stateEl.value] || []).forEach((district) => districtEl.add(new Option(district, district)));
+    };
+    stateEl.addEventListener(""change"", sync);
+    sync();
+  });
+}
+
+function initOtp() {
+  const inputs = [...document.querySelectorAll("".otp-row input"")];
+  if (!inputs.length || inputs[0].dataset.otpBound === ""true"") return;
+  inputs[0].dataset.otpBound = ""true"";
+  inputs.forEach((input, index) => {
+    input.addEventListener(""input"", () => {
+      input.value = input.value.replace(/\D/g, """").slice(0, 1);
+      if (input.value && inputs[index + 1]) inputs[index + 1].focus();
+    });
+    input.addEventListener(""keydown"", (event) => {
+      if (event.key === ""Backspace"" && !input.value && inputs[index - 1]) inputs[index - 1].focus();
+    });
+  });
+  const timer = document.querySelector(""[data-otp-timer]"");
+  if (timer) {
+    let seconds = 60;
+    setInterval(() => {
+      seconds = Math.max(0, seconds - 1);
+      timer.textContent = `${seconds}s`;
+    }, 1000);
+  }
+}
+
+function initMap() {
+  const mapEl = document.querySelector(""#map"");
+  const panel = document.querySelector(""[data-map-panel]"");
+  if (!mapEl || !panel) return;
+
+  const openMap = () => {
+    panel.hidden = false;
+    if (!window.L) {
+      showToast(""Map library is not available. Check your internet connection and try again."");
+      return;
+    }
+    ensureFindMap();
+    updateFindMap(filterAvailability(getFindFilters()));
+    setTimeout(() => findMap?.invalidateSize(), 80);
+    panel.scrollIntoView({ behavior: ""smooth"", block: ""start"" });
+  };
+
+  document.querySelector(""[data-toggle-map]"")?.addEventListener(""click"", openMap);
+  document.querySelector(""[data-close-map]"")?.addEventListener(""click"", () => {
+    panel.hidden = true;
+  });
+}
+
+function ensureFindMap() {
+  if (findMap || !window.L) return;
+  findMap = L.map(""map"", { scrollWheelZoom: false }).setView([22.9734, 78.6569], 5);
+  L.tileLayer(""https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"", {
+    attribution: ""&copy; OpenStreetMap""
+  }).addTo(findMap);
+  findMapLayer = L.layerGroup().addTo(findMap);
+}
+
+function updateFindMap(list) {
+  if (!findMap || !findMapLayer || !window.L) return;
+  findMapLayer.clearLayers();
+  const count = document.querySelector(""[data-map-count]"");
+  if (count) count.textContent = `${list.length} marker${list.length === 1 ? """" : ""s""}`;
+
+  list.forEach((hospital) => {
+    const cls = hospital.stock === ""Critical"" ? ""critical"" : hospital.stock === ""Low"" ? ""low"" : ""available"";
+    const icon = L.divIcon({ className: """", html: `<div class=""marker-dot ${cls}""></div>`, iconSize: [18, 18] });
+    L.marker([hospital.lat, hospital.lng], { icon }).addTo(findMapLayer)
+      .bindPopup(`
+        <strong>${hospital.name}</strong><br>
+        ${hospital.city}, ${hospital.state}<br>
+        Type: ${hospital.type}<br>
+        Hours: ${hospital.hours}<br>
+        Blood: ${hospital.group} | ${hospital.units} units | ${hospital.stock}<br>
+        Contact: ${hospital.contact}<br>
+        Rating: ${hospital.rating} stars<br>
+        <a href=""https://maps.google.com/?q=${hospital.lat},${hospital.lng}"" target=""_blank"" rel=""noopener"">Directions</a>
+      `);
+  });
+
+  if (!list.length) return;
+  const bounds = L.latLngBounds(list.map((hospital) => [hospital.lat, hospital.lng]));
+  findMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 11 });
+}
+
+function getHospitalFilters() {
+  return {
+    search: document.querySelector(""[data-hospital-search]"")?.value || """",
+    state: document.querySelector(""[data-hospital-state]"")?.value || """",
+    district: document.querySelector(""[data-hospital-district]"")?.value || """",
+    type: document.querySelector(""[data-hospital-type]"")?.value || ""All"",
+    blood: document.querySelector(""[data-hospital-blood]"")?.value || ""All""
+  };
+}
+
+function filterHospitals(filters = {}) {
+  return hospitals.filter((hospital) => {
+    if (filters.search && !matchesText(hospital, filters.search)) return false;
+    if (filters.state && hospital.state !== filters.state) return false;
+    if (filters.district && !matchesDistrictOrCity(hospital, filters.district)) return false;
+    if (filters.type && filters.type !== ""All"" && hospital.type !== filters.type) return false;
+    if (filters.blood && filters.blood !== ""All"" && hospital.group !== filters.blood) return false;
+    return true;
+  });
+}
+
+function fillHospitals(list = null) {
+  const grid = document.querySelector(""[data-hospitals]"");
+  if (!grid) return;
+  const visible = list || filterHospitals(getHospitalFilters());
+  const count = document.querySelector(""[data-hospital-count]"");
+  if (count) count.textContent = `${visible.length} hospital${visible.length === 1 ? """" : ""s""} found`;
+
+  if (!visible.length) {
+    grid.innerHTML = `<article class=""glass-card""><h3>No hospitals found</h3><p>Try a nearby city, choose All blood groups, or verify official live availability on e-RaktKosh.</p><button class=""btn gold"" data-open-live>Open live stock</button></article>`;
+    document.querySelectorAll(""[data-open-live]"").forEach((button) => button.addEventListener(""click"", () => window.open(eraktKoshLiveUrl, ""_blank"", ""noopener"")));
+    return;
+  }
+
+  grid.innerHTML = visible.map((hospital) => {
+    const index = hospitals.indexOf(hospital);
+    return `
+    <article class=""hospital-card"">
+      <div class=""hospital-logo""><i data-lucide=""hospital""></i></div>
+      <h3>${hospital.name}</h3>
+      <p>${hospital.city}, ${hospital.state}<br>${hospital.type} | ${hospital.hours}</p>
+      <div class=""toolbar""><span class=""badge"">${hospital.group}</span><span>${hospital.rating} stars</span></div>
+      <button class=""btn"" data-modal=""${index}""><i data-lucide=""panel-top-open""></i> Details</button>
+    </article>
+  `;
+  }).join("""");
+  window.lucide?.createIcons();
+  document.querySelectorAll(""[data-modal]"").forEach((button) => {
+    button.addEventListener(""click"", () => openHospitalModal(hospitals[button.dataset.modal]));
+  });
+}
+
+function initHospitalFilters() {
+  if (!document.querySelector(""[data-hospitals]"")) return;
+  const apply = () => fillHospitals(filterHospitals(getHospitalFilters()));
+  document.querySelector(""[data-apply-hospital-filters]"")?.addEventListener(""click"", apply);
+  document.querySelector(""[data-clear-hospital-filters]"")?.addEventListener(""click"", () => {
+    [""[data-hospital-search]"", ""[data-hospital-state]"", ""[data-hospital-district]"", ""[data-hospital-type]"", ""[data-hospital-blood]""].forEach((selector) => {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      el.value = selector.includes(""type"") || selector.includes(""blood"") ? ""All"" : """";
+    });
+    fillHospitals(hospitals);
+  });
+  [""[data-hospital-search]"", ""[data-hospital-state]"", ""[data-hospital-district]"", ""[data-hospital-type]"", ""[data-hospital-blood]""].forEach((selector) => {
+    document.querySelector(selector)?.addEventListener(""input"", apply);
+    document.querySelector(selector)?.addEventListener(""change"", apply);
+  });
+  document.querySelectorAll(""[data-hospital-view]"").forEach((button) => {
+    button.addEventListener(""click"", () => {
+      document.querySelectorAll(""[data-hospital-view]"").forEach((item) => item.classList.remove(""active""));
+      button.classList.add(""active"");
+      showToast(button.dataset.hospitalView === ""map"" ? ""Map view is available on the Find Blood page."" : ""List view active."");
+    });
+  });
+}
+
+function openHospitalModal(hospital) {
+  const modal = document.querySelector("".modal"");
+  if (!modal) return;
+  modal.querySelector(""[data-modal-body]"").innerHTML = `
+    <h2>${hospital.name}</h2>
+    <p>${hospital.city}, ${hospital.state}<br>${hospital.contact}</p>
+    <div class=""grid two"">
+      <div class=""glass-card""><strong>Blood bank hours</strong><p>${hospital.hours}</p></div>
+      <div class=""glass-card""><strong>Current alert</strong><p>${hospital.stock} stock for ${hospital.group}</p></div>
+    </div>
+    <div class=""table-wrap""><table><thead><tr><th>Group</th><th>Units</th><th>Status</th></tr></thead><tbody>
+      <tr><td>${hospital.group}</td><td>${hospital.units}</td><td>${hospital.stock}</td></tr>
+      <tr><td>O+</td><td>14</td><td>Available</td></tr>
+      <tr><td>A-</td><td>5</td><td>Low</td></tr>
+    </tbody></table></div>
+    <button class=""btn primary"" data-toast=""Appointment request sent to ${hospital.name}."">Book appointment</button>
+  `;
+  modal.classList.add(""open"");
+  modal.querySelectorAll(""[data-toast]"").forEach((button) => button.addEventListener(""click"", () => showToast(button.dataset.toast)));
+}
+
+function initModal() {
+  document.querySelectorAll(""[data-close-modal], .modal"").forEach((el) => {
+    el.addEventListener(""click"", (event) => {
+      if (event.target === el || event.target.closest(""[data-close-modal]"")) {
+        document.querySelector("".modal"")?.classList.remove(""open"");
+      }
+    });
+  });
+
+  document.querySelectorAll(""[data-request-modal]"").forEach((button) => {
+    button.addEventListener(""click"", () => {
+      const modal = document.querySelector("".modal"");
+      if (!modal) return;
+      modal.querySelector(""[data-modal-body]"").innerHTML = `
+        <h2>Urgent Blood Request</h2>
+        <p>Submit a verified emergency request. Hospitals receive this through the priority queue.</p>
+        <div class=""form-grid"">
+          <div class=""field""><label>Patient name</label><input></div>
+          <div class=""field""><label>Blood group</label><select><option>O-</option><option>O+</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          <div class=""field""><label>Hospital</label><input></div>
+          <div class=""field""><label>Units needed</label><input type=""number"" value=""1""></div>
+          <div class=""field full""><label>Contact number</label><input placeholder=""+91""></div>
+          <button class=""btn primary field full"" data-submit-blood-request>Submit request</button>
+          <button class=""btn field full"" data-whatsapp-alert>Prepare WhatsApp alert</button>
+          <button class=""btn field full"" data-open-live>Check official live stock on e-RaktKosh</button>
+        </div>
+      `;
+      modal.classList.add(""open"");
+      modal.querySelectorAll(""[data-toast]"").forEach((inner) => inner.addEventListener(""click"", () => showToast(inner.dataset.toast)));
+      modal.querySelector(""[data-submit-blood-request]"")?.addEventListener(""click"", async () => {
+        const phone = modal.querySelector('input[placeholder=""+91""]')?.value || """";
+        const result = await sendSms(phone, ""RaktSetu urgent blood request received. A hospital coordinator will contact you after verification."");
+        showToast(result.reason);
+      });
+      modal.querySelectorAll(""[data-whatsapp-alert]"").forEach((inner) => inner.addEventListener(""click"", () => {
+        const text = encodeURIComponent(""URGENT: Blood needed. Please verify live availability and respond if you can help."");
+        window.open(`https://wa.me/?text=${text}`, ""_blank"", ""noopener"");
+      }));
+      modal.querySelectorAll(""[data-open-live]"").forEach((inner) => inner.addEventListener(""click"", () => window.open(eraktKoshLiveUrl, ""_blank"", ""noopener"")));
+    });
+  });
+}
+
+function initTables() {
+  const availability = document.querySelector(""[data-availability]"");
+  if (availability) {
+    renderAvailabilityTable(hospitals);
+  }
+}
+
+function getFindFilters() {
+  return {
+    state: document.querySelector(""[data-find-state]"")?.value || """",
+    district: document.querySelector(""[data-find-district]"")?.value || """",
+    search: document.querySelector(""[data-find-search]"")?.value || document.querySelector(""[data-find-table-search]"")?.value || """",
+    blood: document.querySelector(""[data-find-blood]"")?.value || ""All"",
+    emergency: Boolean(document.querySelector(""[data-find-emergency]"")?.checked)
+  };
+}
+
+function filterAvailability(filters = {}) {
+  return hospitals.filter((hospital) => {
+    if (filters.state && hospital.state !== filters.state) return false;
+    if (filters.district && !matchesDistrictOrCity(hospital, filters.district)) return false;
+    if (filters.search && !matchesText(hospital, filters.search)) return false;
+    if (filters.blood && filters.blood !== ""All"" && hospital.group !== filters.blood) return false;
+    if (filters.emergency && hospital.stock !== ""Critical"") return false;
+    return true;
+  });
+}
+
+function renderAvailabilityTable(list) {
+  const availability = document.querySelector(""[data-availability]"");
+  if (!availability) return;
+  const count = document.querySelector(""[data-find-count]"");
+  if (count) count.textContent = `${list.length} result${list.length === 1 ? """" : ""s""}`;
+  if (!list.length) {
+    availability.innerHTML = `<tr><td colspan=""7"">No matching hospitals found. Try All blood groups or open official live stock.</td></tr>`;
+    return;
+  }
+  availability.innerHTML = list.map((h) => `
+      <tr><td>${h.name}</td><td>${h.city}</td><td>${h.state}</td><td><span class=""badge"">${h.group}</span></td><td>${h.units}</td><td>2 min ago</td><td>${h.contact}</td></tr>
+    `).join("""");
+}
+
+function initFindFilters() {
+  if (!document.querySelector(""[data-availability]"")) return;
+  const apply = () => {
+    const list = filterAvailability(getFindFilters());
+    renderAvailabilityTable(list);
+    if (!document.querySelector(""[data-map-panel]"")?.hidden) updateFindMap(list);
+  };
+  document.querySelector(""[data-apply-find-filters]"")?.addEventListener(""click"", apply);
+  [""[data-find-state]"", ""[data-find-district]"", ""[data-find-search]"", ""[data-find-table-search]"", ""[data-find-blood]"", ""[data-find-emergency]""].forEach((selector) => {
+    document.querySelector(selector)?.addEventListener(""input"", apply);
+    document.querySelector(selector)?.addEventListener(""change"", apply);
+  });
+}
+
+function initNotifications() {
+  const smsStatus = document.querySelector(""[data-sms-status]"");
+  const smsInput = document.querySelector(""[data-sms-number]"");
+  const whatsAppInput = document.querySelector(""[data-whatsapp-number]"");
+
+  if (!smsStatus && !smsInput && !whatsAppInput) return;
+
+  const saved = JSON.parse(localStorage.getItem(""raktsetuRegisteredDonor"") || ""{}"");
+  if (saved.mobile) {
+    if (smsInput && !smsInput.value) smsInput.value = saved.mobile;
+    if (whatsAppInput && !whatsAppInput.value) whatsAppInput.value = saved.mobile;
+  }
+
+  document.querySelectorAll(""[data-send-test-sms]"").forEach((button) => {
+    button.addEventListener(""click"", async () => {
+      const result = await sendSms(smsInput?.value, document.querySelector(""[data-sms-preview]"")?.textContent || ""RaktSetu test SMS"");
+      if (smsStatus) smsStatus.textContent = result.reason;
+      showToast(result.reason);
+    });
+  });
+
+  document.querySelector(""[data-verify-whatsapp]"")?.addEventListener(""click"", async () => {
+    const phone = normalizePhone(whatsAppInput?.value);
+    if (!phone) {
+      showToast(""Enter a valid WhatsApp mobile number."");
+      return;
+    }
+    const text = encodeURIComponent(""RaktSetu WhatsApp verification draft. Real OTP delivery requires WhatsApp Cloud API backend."");
+    window.open(`https://wa.me/${phone.replace(""+"", """")}?text=${text}`, ""_blank"", ""noopener"");
+    showToast(""WhatsApp draft opened. Real OTP delivery requires backend approval."");
+  });
+}
+
+function initAdminPortal() {
+  const button = document.querySelector(""[data-admin-broadcast]"");
+  if (!button && !document.querySelector(""[data-export-csv]"")) return;
+  const status = document.querySelector(""[data-admin-status]"");
+  button?.addEventListener(""click"", async () => {
+    const saved = JSON.parse(localStorage.getItem(""raktsetuRegisteredDonor"") || ""{}"");
+    const message = document.querySelector(""[data-admin-message]"")?.value || """";
+    if (!message.trim()) {
+      showToast(""Enter a broadcast message."");
+      return;
+    }
+    const result = await sendSms(saved.mobile, message);
+    const finalMessage = saved.mobile
+      ? result.reason
+      : ""No registered mobile number found in this browser. Register a donor first or connect a backend donor database."";
+    if (status) status.textContent = finalMessage;
+    showToast(finalMessage);
+  });
+
+  document.querySelector(""[data-export-csv]"")?.addEventListener(""click"", () => {
+    const rows = [
+      [""Name"", ""Blood"", ""District"", ""Eligibility"", ""Last contact""],
+      [""Aarav Rao"", ""O-"", ""South Delhi"", ""Eligible"", ""WhatsApp pending gateway""],
+      [""Meera Iyer"", ""A+"", ""Chennai"", ""Deferred"", ""Email service required""]
+    ];
+    const csv = rows.map((row) => row.map((cell) => `""${String(cell).replace(/""/g, '""""')}""`).join("","")).join(""\n"");
+    const blob = new Blob([csv], { type: ""text/csv"" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement(""a"");
+    link.href = url;
+    link.download = ""raktsetu-donors.csv"";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.querySelector(""[data-export-pdf]"")?.addEventListener(""click"", () => {
+    showToast(""Opening print dialog. Choose Save as PDF to export."");
+    window.print();
+  });
+}
+
+document.addEventListener(""DOMContentLoaded"", () => {
+  initChrome();
+  initLogin();
+  animateCounters();
+  initRegister();
+  updateStateDistricts();
+  initOtp();
+  initMap();
+  fillHospitals();
+  initHospitalFilters();
+  initModal();
+  initTables();
+  initFindFilters();
+  initNotifications();
+  initAdminPortal();
+});
+"
+dashboard.html,html,2,539,3206,Dashboard | RaktSetu,5,15,3,0,0,2,0,0,"<!doctype html><html lang=""en""><head><meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width, initial-scale=1""><title>Dashboard | RaktSetu</title><link rel=""preconnect"" href=""https://fonts.googleapis.com""><link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin><link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""><link rel=""stylesheet"" href=""styles.css""></head><body><div class=""particl","<!doctype html><html lang=""en""><head><meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width, initial-scale=1""><title>Dashboard | RaktSetu</title><link rel=""preconnect"" href=""https://fonts.googleapis.com""><link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin><link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""><link rel=""stylesheet"" href=""styles.css""></head><body><div class=""particles""></div><header class=""header""><a class=""brand"" href=""index.html""><span class=""brand-mark""><svg viewBox=""0 0 24 24"" fill=""currentColor""><path d=""M12 2C8 7.1 5 10.7 5 15a7 7 0 0 0 14 0c0-4.3-3-7.9-7-13Z""/></svg></span>RaktSetu</a><nav class=""nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find Blood</a><a href=""hospitals.html"">Hospitals</a><a href=""register.html"">Donate</a><a href=""login.html"">Login</a></nav><a class=""bell"" href=""notifications.html""><i data-lucide=""bell""></i></a><button class=""mobile-toggle""><i data-lucide=""menu""></i></button></header><main class=""dashboard""><aside class=""sidebar""><a class=""active"" href=""dashboard.html""><i data-lucide=""layout-dashboard""></i>Overview</a><a href=""#""><i data-lucide=""history""></i>History</a><a href=""notifications.html""><i data-lucide=""message-circle""></i>Notifications</a><a href=""find-blood.html""><i data-lucide=""map-pin""></i>Nearby drives</a></aside><section class=""dash-content grid""><article class=""glass-card profile-card""><div class=""avatar"">AR</div><div><h2>Aarav Rao</h2><p>Eligible donor in South Delhi. Next donation date: 12 Jun 2026.</p></div><span class=""badge"">O- Universal Donor</span></article><div class=""grid four""><div class=""metric-card""><span>Donations</span><strong>18</strong></div><div class=""metric-card""><span>Hemoglobin</span><strong>14.2</strong></div><div class=""metric-card""><span>Weight</span><strong>72kg</strong></div><div class=""metric-card""><span>Status</span><strong class=""status"">Eligible</strong></div></div><article class=""glass-card""><h3>Donation History</h3><div class=""table-wrap""><table><thead><tr><th>Date</th><th>Location</th><th>Hospital</th><th>Units</th><th>Certificate</th></tr></thead><tbody><tr><td>14 Mar 2026</td><td>Delhi</td><td>AIIMS Blood Centre</td><td>1</td><td><button class=""btn"">Download</button></td></tr><tr><td>02 Dec 2025</td><td>Gurugram</td><td>Medanta</td><td>1</td><td><button class=""btn"">Download</button></td></tr></tbody></table></div></article><div class=""grid three""><article class=""reward-card glass-card""><h3>Lifesaver</h3><p>1,840 points earned. Hero tier unlocked.</p></article><article class=""reward-card glass-card""><h3>Notifications</h3><p>WhatsApp alert sent for O- shortage at AIIMS. SMS delivery confirmed.</p></article><article class=""drive-card glass-card""><h3>Upcoming Drive</h3><p>Safdarjung Hospital, New Delhi. 28 May 2026, 9 AM.</p></article></div></section></main><nav class=""bottom-nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find</a><a href=""register.html"">Donate</a><a class=""active"" href=""dashboard.html"">Profile</a></nav><script src=""https://unpkg.com/lucide@latest""></script><script src=""app.js""></script></body></html>
+"
+find-blood.html,html,90,759,5142,Find Blood | RaktSetu,6,11,10,3,0,3,0,0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""viewport"" content=""width=device-width, initial-scale=1""> <title>Find Blood | RaktSetu</title> <link rel=""preconnect"" href=""https://fonts.googleapis.com""> <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin> <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""> <link rel=""stylesheet"" href=""https://unpkg.com/leaflet@1.9.4/di","<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+  <title>Find Blood | RaktSetu</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet"">
+  <link rel=""stylesheet"" href=""https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"">
+  <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+  <div class=""particles""></div>
+  <header class=""header"">
+    <a class=""brand"" href=""index.html""><span class=""brand-mark""><svg viewBox=""0 0 24 24"" fill=""currentColor""><path d=""M12 2C8 7.1 5 10.7 5 15a7 7 0 0 0 14 0c0-4.3-3-7.9-7-13Z""/></svg></span>RaktSetu</a>
+    <nav class=""nav""><a href=""index.html"">Home</a><a class=""active"" href=""find-blood.html"">Find Blood</a><a href=""hospitals.html"">Hospitals</a><a href=""register.html"">Donate</a><a href=""login.html"">Login</a></nav>
+    <a class=""bell"" href=""notifications.html""><i data-lucide=""bell""></i></a>
+    <button class=""mobile-toggle""><i data-lucide=""menu""></i></button>
+  </header>
+
+  <main class=""page"">
+    <div class=""page-head"">
+      <div><div class=""eyebrow"">Live availability</div><h1>Find blood now.</h1></div>
+      <div class=""toolbar"">
+        <span class=""chip"">Demo data | verify live before action</span>
+        <button class=""btn gold"" data-open-live><i data-lucide=""external-link""></i>Official live stock</button>
+      </div>
+    </div>
+
+    <section class=""map-layout find-layout"">
+      <aside class=""glass-card filters"">
+        <h3>Filters</h3>
+        <div class=""form-grid"">
+          <div class=""field full""><label>State</label><select data-state=""#findDistrict"" data-find-state><option value="""">All states</option></select></div>
+          <div class=""field full""><label>District / City</label><select id=""findDistrict"" data-find-district></select></div>
+          <div class=""field full""><label>City or hospital search</label><input data-find-search placeholder=""Bengaluru, Victoria, O-""></div>
+          <div class=""field full""><label>Blood group</label><select data-find-blood><option>All</option><option>O-</option><option>O+</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          <label class=""toggle field full""><input data-find-emergency type=""checkbox""> Show only emergency needs</label>
+          <button class=""btn field full"" data-apply-find-filters><i data-lucide=""filter""></i>Apply filters</button>
+          <button class=""btn primary field full"" data-request-modal>Request Blood</button>
+          <button class=""btn field full"" data-whatsapp-alert>Prepare WhatsApp Alert</button>
+          <button class=""btn gold field full"" data-toggle-map><i data-lucide=""map""></i>Open hospital map</button>
+          <button class=""btn field full"" data-open-live>Open e-RaktKosh Live Stock</button>
+        </div>
+      </aside>
+      <article class=""glass-card find-help"">
+        <h3>Search results</h3>
+        <p>Use filters to find nearby blood banks first. Open the map only when you need location pins and directions.</p>
+        <div class=""grid two"">
+          <div><strong>Verified demo records</strong><p>Hospital, contact, hours, blood group and stock level are listed below.</p></div>
+          <div><strong>Official stock check</strong><p>Use e-RaktKosh before taking medical action.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class=""map-panel"" data-map-panel hidden>
+      <div class=""toolbar"">
+        <h3>Hospital map</h3>
+        <span class=""chip"" data-map-count>0 markers</span>
+        <button class=""btn"" data-close-map><i data-lucide=""x""></i>Close map</button>
+      </div>
+      <div id=""map""></div>
+    </section>
+
+    <article class=""glass-card"" style=""margin-top:18px"">
+      <div class=""toolbar""><h3>Blood Availability Table</h3><input data-find-table-search style=""max-width:260px"" placeholder=""Search table""><button class=""btn"" data-open-live>Verify current stock</button><span class=""chip"" data-find-count>Loading</span></div>
+      <div class=""table-wrap"">
+        <table>
+          <thead><tr><th>Hospital</th><th>City</th><th>State</th><th>Blood Group</th><th>Units</th><th>Last Updated</th><th>Contact</th></tr></thead>
+          <tbody data-availability></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <div class=""modal"">
+    <div class=""glass-card"">
+      <div class=""toolbar""><h3>Request Blood</h3><button class=""btn"" data-close-modal><i data-lucide=""x""></i></button></div>
+      <div data-modal-body></div>
+    </div>
+  </div>
+
+  <nav class=""bottom-nav""><a href=""index.html"">Home</a><a class=""active"" href=""find-blood.html"">Find</a><a href=""register.html"">Donate</a><a href=""dashboard.html"">Profile</a></nav>
+  <script src=""https://unpkg.com/leaflet@1.9.4/dist/leaflet.js""></script>
+  <script src=""https://unpkg.com/lucide@latest""></script>
+  <script src=""app.js""></script>
+</body>
+</html>
+"
+hospitals.html,html,58,501,3436,Hospitals | RaktSetu,2,11,6,2,0,2,0,0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""viewport"" content=""width=device-width, initial-scale=1""> <title>Hospitals | RaktSetu</title> <link rel=""preconnect"" href=""https://fonts.googleapis.com""> <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin> <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""> <link rel=""stylesheet"" href=""styles.css""> </head> <body> <div cl","<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+  <title>Hospitals | RaktSetu</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet"">
+  <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+  <div class=""particles""></div>
+  <header class=""header"">
+    <a class=""brand"" href=""index.html""><span class=""brand-mark""><svg viewBox=""0 0 24 24"" fill=""currentColor""><path d=""M12 2C8 7.1 5 10.7 5 15a7 7 0 0 0 14 0c0-4.3-3-7.9-7-13Z""/></svg></span>RaktSetu</a>
+    <nav class=""nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find Blood</a><a class=""active"" href=""hospitals.html"">Hospitals</a><a href=""register.html"">Donate</a><a href=""login.html"">Login</a></nav>
+    <a class=""bell"" href=""notifications.html""><i data-lucide=""bell""></i></a>
+    <button class=""mobile-toggle""><i data-lucide=""menu""></i></button>
+  </header>
+
+  <main class=""page"">
+    <div class=""page-head"">
+      <div><div class=""eyebrow"">Verified network</div><h1>Hospitals Directory.</h1></div>
+      <div class=""segment""><button class=""active"" data-hospital-view=""list"">List</button><button data-hospital-view=""map"">Map</button></div>
+    </div>
+
+    <section class=""glass-card"">
+      <div class=""form-grid"">
+        <div class=""field""><label>Search hospital/city</label><input data-hospital-search placeholder=""Try Bengaluru, Mysuru, KIMS""></div>
+        <div class=""field""><label>State</label><select data-state=""#hospitalDistrict"" data-hospital-state><option value="""">All states</option></select></div>
+        <div class=""field""><label>District / City</label><select id=""hospitalDistrict"" data-hospital-district></select></div>
+        <div class=""field""><label>Type</label><select data-hospital-type><option>All</option><option>Government</option><option>Private</option><option>Trust</option></select></div>
+        <div class=""field""><label>Blood group</label><select data-hospital-blood><option>All</option><option>O-</option><option>O+</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+        <label class=""toggle""><input data-hospital-open type=""checkbox"" checked> Blood bank available</label>
+      </div>
+      <div class=""toolbar"" style=""margin-top:14px"">
+        <button class=""btn primary"" data-apply-hospital-filters><i data-lucide=""filter""></i>Apply filters</button>
+        <button class=""btn"" data-clear-hospital-filters>Clear</button>
+        <span class=""chip"" data-hospital-count>Loading hospitals</span>
+      </div>
+    </section>
+
+    <section class=""grid three"" style=""margin-top:18px"" data-hospitals></section>
+  </main>
+
+  <div class=""modal"">
+    <div class=""glass-card"">
+      <div class=""toolbar""><h3>Hospital Profile</h3><button class=""btn"" data-close-modal><i data-lucide=""x""></i></button></div>
+      <div data-modal-body></div>
+    </div>
+  </div>
+
+  <nav class=""bottom-nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find</a><a href=""register.html"">Donate</a><a href=""dashboard.html"">Profile</a></nav>
+  <script src=""https://unpkg.com/lucide@latest""></script>
+  <script src=""app.js""></script>
+</body>
+</html>
+"
+index.html,html,104,1008,7060,RaktSetu | Blood Bridge,13,16,2,0,0,2,0,0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""viewport"" content=""width=device-width, initial-scale=1""> <title>RaktSetu | Blood Bridge</title> <link rel=""preconnect"" href=""https://fonts.googleapis.com""> <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin> <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""> <link rel=""stylesheet"" href=""styles.css""> </head> <body> <div","<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+  <title>RaktSetu | Blood Bridge</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet"">
+  <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+  <div class=""app-shell"">
+    <div class=""particles""></div>
+    <header class=""header"">
+      <a class=""brand"" href=""index.html""><span class=""brand-mark""><svg viewBox=""0 0 24 24"" fill=""currentColor""><path d=""M12 2C8 7.1 5 10.7 5 15a7 7 0 0 0 14 0c0-4.3-3-7.9-7-13Z""/></svg></span>RaktSetu</a>
+      <nav class=""nav"">
+        <a class=""active"" href=""index.html"">Home</a><a href=""find-blood.html"">Find Blood</a><a href=""hospitals.html"">Hospitals</a><a href=""register.html"">Donate</a><a href=""login.html"">Login</a><a href=""register.html"">Register</a>
+      </nav>
+      <a class=""bell"" href=""notifications.html"" aria-label=""Notifications""><i data-lucide=""bell""></i></a>
+      <button class=""mobile-toggle"" aria-label=""Menu""><i data-lucide=""menu""></i></button>
+    </header>
+
+    <main>
+      <section class=""hero"">
+        <div class=""hero-copy"">
+          <div class=""eyebrow"">India-wide emergency blood bridge</div>
+          <h1>Every Drop Counts. Be Someone's Hero.</h1>
+          <p>RaktSetu connects verified donors, hospitals, and urgent recipients in minutes with live blood availability, OTP-verified profiles, emergency broadcasts, and trusted hospital stock updates.</p>
+          <div class=""cta-row"">
+            <a class=""btn primary"" href=""register.html""><i data-lucide=""user-plus""></i>Register as Donor</a>
+            <a class=""btn gold"" href=""find-blood.html""><i data-lucide=""search""></i>Find Blood Now</a>
+            <a class=""btn"" href=""admin.html""><i data-lucide=""shield-plus""></i>Hospital Portal</a>
+          </div>
+        </div>
+        <div class=""hero-visual"">
+          <div class=""drop-stage"">
+            <svg class=""big-drop"" viewBox=""0 0 260 330"" aria-hidden=""true"">
+              <defs>
+                <radialGradient id=""dropGlow"" cx=""38%"" cy=""26%"" r=""72%"">
+                  <stop offset=""0"" stop-color=""#fff"" stop-opacity="".9""/>
+                  <stop offset="".2"" stop-color=""#ff8a8a""/>
+                  <stop offset="".58"" stop-color=""#ff2d2d""/>
+                  <stop offset=""1"" stop-color=""#710000""/>
+                </radialGradient>
+              </defs>
+              <path fill=""url(#dropGlow)"" d=""M130 9C76 79 35 132 35 197c0 69 43 119 95 119s95-50 95-119C225 132 184 79 130 9Z""/>
+              <path fill=""rgba(255,255,255,.28)"" d=""M91 95c-22 34-35 66-35 97 0 23 7 44 20 61-2-60 26-95 66-152 8-11-24-48-51-6Z""/>
+            </svg>
+            <div class=""counter-card"">
+              <div class=""counter""><strong data-count=""1842"">0</strong><span>lives saved today</span></div>
+              <svg class=""heartbeat"" viewBox=""0 0 520 70""><polyline points=""0,36 70,36 90,36 108,18 132,56 154,12 180,36 250,36 270,36 290,22 312,49 334,36 520,36""/></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class=""stats-bar"">
+        <div class=""stat""><span>Total Donors</span><strong data-count=""126408"">0</strong></div>
+        <div class=""stat""><span>Hospitals Covered</span><strong data-count=""842"">0</strong></div>
+        <div class=""stat""><span>Units Available Today</span><strong data-count=""9186"">0</strong></div>
+        <div class=""stat""><span>Emergency Matches</span><strong data-count=""316"">0</strong></div>
+      </section>
+      <section class=""page feature-band"">
+        <div class=""page-head"">
+          <div>
+            <div class=""eyebrow"">Life-saving workflow</div>
+            <h2>Find Blood Instantly</h2>
+            <p>Real-time blood availability should come from verified live sources. RaktSetu is wired with demo data and quick links to official e-RaktKosh availability for current stock checks.</p>
+          </div>
+          <button class=""btn gold"" data-open-live><i data-lucide=""external-link""></i>Open Live e-RaktKosh</button>
+        </div>
+        <div class=""grid three"">
+          <article class=""glass-card""><h3>Interactive India Map</h3><p>Live-style hospital markers show shortage, low stock, available stock, contact numbers, and directions.</p></article>
+          <article class=""glass-card""><h3>WhatsApp & SMS Alerts</h3><p>Alert previews and WhatsApp share links are ready. Production SMS/WhatsApp delivery needs a backend provider.</p></article>
+          <article class=""glass-card""><h3>Secure & Verified</h3><p>OTP registration, encrypted-data messaging, DPDP consent, JWT-ready auth, and session protection are represented in the UI.</p></article>
+          <article class=""glass-card""><h3>Donor Dashboard</h3><p>Donation history, health stats, eligibility, rewards, certificates, and upcoming nearby drives.</p></article>
+          <article class=""glass-card""><h3>Hospital Portal</h3><p>Stock updates, broadcast alerts, donor management, reports, and admin metrics for hospital teams.</p></article>
+          <article class=""glass-card""><h3>Karnataka Coverage</h3><p>All Karnataka districts are available in dropdowns, with expanded sample blood banks across Bengaluru, Mysuru, Mangaluru, Hubballi, Belagavi, Kalaburagi, Shivamogga, Ballari, and Udupi.</p></article>
+        </div>
+      </section>
+      <section class=""page feature-band"">
+        <div class=""page-head"">
+          <div>
+            <div class=""eyebrow"">Secure registration & authentication</div>
+            <h2>Dual verified onboarding</h2>
+          </div>
+          <a class=""btn primary"" href=""register.html""><i data-lucide=""user-check""></i>Start Registration</a>
+        </div>
+        <div class=""grid four"">
+          <article class=""glass-card""><h3>Personal Details</h3><p>Full name, date of birth, blood group, gender, and health declaration.</p></article>
+          <article class=""glass-card""><h3>Email Verification</h3><p>Real email field, inbox OTP flow, and secure verification messaging.</p></article>
+          <article class=""glass-card""><h3>Mobile OTP</h3><p>Phone entry, six-digit OTP boxes, 60 second countdown, and resend action.</p></article>
+          <article class=""glass-card""><h3>Location & ID</h3><p>State, district, city, Aadhaar/PAN upload, DPDP consent, AES-256 security notice, and biometric-ready login UI.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer class=""footer""><span>HTTPS enforced | TLS 1.3 | AES-256 at rest</span><span>JWT auth, CSRF forms, refresh tokens, DPDP consent ready</span></footer>
+    <nav class=""bottom-nav""><a class=""active"" href=""index.html"">Home</a><a href=""find-blood.html"">Find</a><a href=""register.html"">Donate</a><a href=""dashboard.html"">Profile</a></nav>
+  </div>
+  <script src=""https://unpkg.com/lucide@latest""></script>
+  <script src=""app.js""></script>
+</body>
+</html>
+"
+local-server.ps1,ps1,111,421,3543,,0,0,0,0,0,0,0,0,"param( [int]$Port = 5501 ) $root = (Get-Location).Path Write-Host ""RAKTSETU_SERVER_STARTING"" $listener = New-Object System.Net.Sockets.TcpListener([Net.IPAddress]::Any, $Port) try { $listener.Start() } catch { Write-Host ""RAKTSETU_SERVER_READY"" Write-Host ""Port $Port is already in use. Reusing the existing local server."" while ($true) { Start-Sleep -Seconds 3600 } } Write-Host ""RAKTSETU_SERVER_READY"" Write-Host ""Serving $root at http://localhost:$Port/"" Write-Host ""Android devices on the same Wi","param(
+  [int]$Port = 5501
+)
+
+$root = (Get-Location).Path
+Write-Host ""RAKTSETU_SERVER_STARTING""
+$listener = New-Object System.Net.Sockets.TcpListener([Net.IPAddress]::Any, $Port)
+try {
+  $listener.Start()
+}
+catch {
+  Write-Host ""RAKTSETU_SERVER_READY""
+  Write-Host ""Port $Port is already in use. Reusing the existing local server.""
+  while ($true) {
+    Start-Sleep -Seconds 3600
+  }
+}
+Write-Host ""RAKTSETU_SERVER_READY""
+Write-Host ""Serving $root at http://localhost:$Port/""
+Write-Host ""Android devices on the same Wi-Fi can open http://YOUR-PC-IP:$Port/""
+
+$contentTypes = @{
+  "".html"" = ""text/html; charset=utf-8""
+  "".css"" = ""text/css; charset=utf-8""
+  "".js"" = ""application/javascript; charset=utf-8""
+  "".json"" = ""application/json; charset=utf-8""
+  "".svg"" = ""image/svg+xml""
+  "".png"" = ""image/png""
+  "".jpg"" = ""image/jpeg""
+  "".jpeg"" = ""image/jpeg""
+}
+
+while ($true) {
+  $client = $listener.AcceptTcpClient()
+  try {
+    $stream = $client.GetStream()
+    $stream.ReadTimeout = 2000
+    $stream.WriteTimeout = 2000
+    $buffer = New-Object byte[] 4096
+    try {
+      $count = $stream.Read($buffer, 0, $buffer.Length)
+    }
+    catch {
+      continue
+    }
+    if ($count -le 0) {
+      continue
+    }
+    $request = [Text.Encoding]::ASCII.GetString($buffer, 0, $count)
+    $firstLine = ($request -split ""`r`n"")[0]
+    $parts = $firstLine -split "" ""
+    $method = ""GET""
+    if ($parts.Length -ge 1) {
+      $method = $parts[0].ToUpperInvariant()
+    }
+    $requestPath = ""index.html""
+
+    if ($parts.Length -ge 2) {
+      $requestPath = [Uri]::UnescapeDataString(($parts[1] -split ""\?"")[0].TrimStart(""/""))
+      if ([string]::IsNullOrWhiteSpace($requestPath)) {
+        $requestPath = ""index.html""
+      }
+    }
+
+    if ($requestPath -eq ""favicon.ico"") {
+      $header = [Text.Encoding]::ASCII.GetBytes(""HTTP/1.1 204 No Content`r`nContent-Length: 0`r`nConnection: close`r`n`r`n"")
+      $stream.Write($header, 0, $header.Length)
+      continue
+    }
+
+    $candidate = [IO.Path]::GetFullPath((Join-Path $root $requestPath))
+    $rootWithSlash = $root.TrimEnd(""\"") + ""\""
+    if (($candidate -ne $root) -and (-not $candidate.StartsWith($rootWithSlash, [StringComparison]::OrdinalIgnoreCase))) {
+      $body = [Text.Encoding]::UTF8.GetBytes(""Forbidden"")
+      $header = [Text.Encoding]::ASCII.GetBytes(""HTTP/1.1 403 Forbidden`r`nContent-Length: $($body.Length)`r`nConnection: close`r`n`r`n"")
+      $stream.Write($header, 0, $header.Length)
+      if ($method -ne ""HEAD"") {
+        $stream.Write($body, 0, $body.Length)
+      }
+      continue
+    }
+
+    if (-not [IO.File]::Exists($candidate)) {
+      $body = [Text.Encoding]::UTF8.GetBytes(""Not found"")
+      $header = [Text.Encoding]::ASCII.GetBytes(""HTTP/1.1 404 Not Found`r`nContent-Length: $($body.Length)`r`nConnection: close`r`n`r`n"")
+      $stream.Write($header, 0, $header.Length)
+      if ($method -ne ""HEAD"") {
+        $stream.Write($body, 0, $body.Length)
+      }
+      continue
+    }
+
+    $extension = [IO.Path]::GetExtension($candidate).ToLowerInvariant()
+    $contentType = $contentTypes[$extension]
+    if (-not $contentType) {
+      $contentType = ""application/octet-stream""
+    }
+
+    $body = [IO.File]::ReadAllBytes($candidate)
+    $headerText = ""HTTP/1.1 200 OK`r`nContent-Type: $contentType`r`nContent-Length: $($body.Length)`r`nConnection: close`r`n`r`n""
+    $header = [Text.Encoding]::ASCII.GetBytes($headerText)
+    $stream.Write($header, 0, $header.Length)
+    if ($method -ne ""HEAD"") {
+      $stream.Write($body, 0, $body.Length)
+    }
+  }
+  finally {
+    $client.Close()
+  }
+}
+"
+login.html,html,47,410,2736,Login | RaktSetu,1,7,5,4,1,2,0,0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""viewport"" content=""width=device-width, initial-scale=1""> <title>Login | RaktSetu</title> <link rel=""preconnect"" href=""https://fonts.googleapis.com""> <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin> <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""> <link rel=""stylesheet"" href=""styles.css""> </head> <body> <div class=","<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+  <title>Login | RaktSetu</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet"">
+  <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+  <div class=""particles""></div>
+  <header class=""header"">
+    <a class=""brand"" href=""index.html""><span class=""brand-mark""><svg viewBox=""0 0 24 24"" fill=""currentColor""><path d=""M12 2C8 7.1 5 10.7 5 15a7 7 0 0 0 14 0c0-4.3-3-7.9-7-13Z""/></svg></span>RaktSetu</a>
+    <nav class=""nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find Blood</a><a href=""hospitals.html"">Hospitals</a><a href=""register.html"">Donate</a><a class=""active"" href=""login.html"">Login</a></nav>
+    <a class=""bell"" href=""notifications.html""><i data-lucide=""bell""></i></a>
+    <button class=""mobile-toggle""><i data-lucide=""menu""></i></button>
+  </header>
+
+  <main class=""auth-wrap"">
+    <section class=""glass-card auth-card"">
+      <div class=""eyebrow"">Secure access</div>
+      <h2>Welcome back.</h2>
+      <p>Demo authentication validates inputs and opens the donor dashboard. Real JWT, reCAPTCHA, OTP, and SMS delivery require a backend API.</p>
+      <form class=""form-grid"" data-login-form>
+        <div class=""field full""><label>Email</label><input name=""email"" type=""email"" placeholder=""you@example.com"" required></div>
+        <div class=""field full""><label>Password</label><input name=""password"" type=""password"" minlength=""6"" placeholder=""Minimum 6 characters"" required></div>
+        <label class=""toggle field full""><input name=""remember"" type=""checkbox""> Remember this device</label>
+        <button class=""btn primary field full"" type=""submit""><i data-lucide=""log-in""></i>Login</button>
+      </form>
+
+      <div class=""form-grid"" style=""margin-top:14px"">
+        <div class=""field full""><label>Mobile OTP login</label><input data-login-mobile type=""tel"" placeholder=""+91 98765 43210""></div>
+        <button class=""btn field full"" data-login-otp><i data-lucide=""smartphone""></i>Send OTP to mobile</button>
+        <button class=""btn field full"" data-forgot-password>Forgot password</button>
+        <button class=""btn field full"" disabled><i data-lucide=""fingerprint""></i>Biometric login coming soon</button>
+      </div>
+      <p class=""chip"" data-login-status style=""margin-top:14px"">No active session</p>
+    </section>
+  </main>
+
+  <script src=""https://unpkg.com/lucide@latest""></script>
+  <script src=""app.js""></script>
+</body>
+</html>
+"
+notifications.html,html,57,555,3808,Notifications | RaktSetu,5,11,5,11,0,2,0,0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""> <meta name=""viewport"" content=""width=device-width, initial-scale=1""> <title>Notifications | RaktSetu</title> <link rel=""preconnect"" href=""https://fonts.googleapis.com""> <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin> <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""> <link rel=""stylesheet"" href=""styles.css""> </head> <body> <di","<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+  <title>Notifications | RaktSetu</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com"">
+  <link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet"">
+  <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+  <div class=""particles""></div>
+  <header class=""header"">
+    <a class=""brand"" href=""index.html""><span class=""brand-mark""><svg viewBox=""0 0 24 24"" fill=""currentColor""><path d=""M12 2C8 7.1 5 10.7 5 15a7 7 0 0 0 14 0c0-4.3-3-7.9-7-13Z""/></svg></span>RaktSetu</a>
+    <nav class=""nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find Blood</a><a href=""hospitals.html"">Hospitals</a><a href=""register.html"">Donate</a><a href=""login.html"">Login</a></nav>
+    <a class=""bell"" href=""notifications.html""><i data-lucide=""bell""></i></a>
+    <button class=""mobile-toggle""><i data-lucide=""menu""></i></button>
+  </header>
+
+  <main class=""page"">
+    <div class=""page-head""><div><div class=""eyebrow"">Emergency broadcasts</div><h1>Notification settings.</h1></div></div>
+    <div class=""grid two"">
+      <section class=""glass-card"">
+        <h3>Channels</h3>
+        <label class=""switch""><span>WhatsApp Notifications</span><input type=""checkbox"" checked></label>
+        <div class=""field""><label>WhatsApp number</label><input data-whatsapp-number type=""tel"" placeholder=""+91 98765 43210""></div>
+        <button class=""btn"" data-verify-whatsapp>Verify WhatsApp OTP</button>
+        <label class=""switch""><span>SMS Notifications</span><input type=""checkbox"" checked></label>
+        <div class=""field""><label>SMS number</label><input data-sms-number type=""tel"" placeholder=""+91 98765 43210""></div>
+        <button class=""btn primary"" data-send-test-sms>Send test SMS</button>
+        <label class=""switch""><span>Email Notifications</span><input type=""checkbox"" checked></label>
+        <label class=""switch""><span>Push Notifications</span><input type=""checkbox""></label>
+        <p class=""chip"" data-sms-status>SMS gateway not connected</p>
+      </section>
+
+      <section class=""glass-card"">
+        <h3>Subscribe to</h3>
+        <label class=""switch""><span>Blood urgently needed near you</span><input type=""checkbox"" checked></label>
+        <label class=""switch""><span>Your group critically low in your city</span><input type=""checkbox"" checked></label>
+        <label class=""switch""><span>Upcoming blood drive in your area</span><input type=""checkbox""></label>
+        <label class=""switch""><span>Donation reminder after 3 months</span><input type=""checkbox"" checked></label>
+        <label class=""switch""><span>Request fulfilled confirmation</span><input type=""checkbox"" checked></label>
+        <div class=""field""><label>Frequency</label><select><option>Instant</option><option>Daily digest</option><option>Weekly</option></select></div>
+      </section>
+
+      <section class=""glass-card preview""><h3>WhatsApp Preview</h3><p>URGENT: O- blood needed at AIIMS Delhi. Can you help? Click to respond.</p><button class=""btn"" data-whatsapp-alert>Open WhatsApp draft</button></section>
+      <section class=""glass-card""><h3>SMS Preview</h3><p data-sms-preview>Hi donor, urgent blood request near you. Reply if available.</p><button class=""btn"" data-send-test-sms>Send preview as test SMS</button></section>
+    </div>
+  </main>
+
+  <nav class=""bottom-nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find</a><a href=""register.html"">Donate</a><a href=""dashboard.html"">Profile</a></nav>
+  <script src=""https://unpkg.com/lucide@latest""></script>
+  <script src=""app.js""></script>
+</body>
+</html>
+"
+register.html,html,59,932,6367,Register | RaktSetu,1,11,10,30,1,2,0,0,"<!doctype html> <html lang=""en""> <head> <meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width, initial-scale=1""> <title>Register | RaktSetu</title> <link rel=""preconnect"" href=""https://fonts.googleapis.com""><link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin> <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet""> <link rel=""stylesheet"" href=""styles.css""> </head> <body> <div class","<!doctype html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+  <title>Register | RaktSetu</title>
+  <link rel=""preconnect"" href=""https://fonts.googleapis.com""><link rel=""preconnect"" href=""https://fonts.gstatic.com"" crossorigin>
+  <link href=""https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Syne:wght@700;800&display=swap"" rel=""stylesheet"">
+  <link rel=""stylesheet"" href=""styles.css"">
+</head>
+<body>
+  <div class=""particles""></div>
+  <header class=""header""><a class=""brand"" href=""index.html""><span class=""brand-mark""><svg viewBox=""0 0 24 24"" fill=""currentColor""><path d=""M12 2C8 7.1 5 10.7 5 15a7 7 0 0 0 14 0c0-4.3-3-7.9-7-13Z""/></svg></span>RaktSetu</a><nav class=""nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find Blood</a><a href=""hospitals.html"">Hospitals</a><a class=""active"" href=""register.html"">Donate</a><a href=""login.html"">Login</a></nav><a class=""bell"" href=""notifications.html""><i data-lucide=""bell""></i></a><button class=""mobile-toggle""><i data-lucide=""menu""></i></button></header>
+  <main class=""page"">
+    <div class=""page-head""><div><div class=""eyebrow"">Verified donor onboarding</div><h1>Register to save lives.</h1></div><span class=""badge"">Local demo | backend ready</span></div>
+    <form class=""glass-card"" data-register>
+      <div class=""steps""><div class=""step-pill active"">1 Personal</div><div class=""step-pill"">2 Verify</div><div class=""step-pill"">3 Health</div><div class=""step-pill"">4 Confirm</div></div>
+      <section class=""form-step active"">
+        <div class=""form-grid"">
+          <div class=""field""><label>Full name</label><input name=""fullName"" required></div>
+          <div class=""field""><label>Date of birth</label><input name=""dob"" type=""date"" required></div>
+          <div class=""field full""><label>Blood group</label><div class=""blood-options""><label class=""blood-chip""><input type=""radio"" name=""bloodGroup"" value=""A+"">A+</label><label class=""blood-chip""><input type=""radio"" name=""bloodGroup"" value=""A-"">A-</label><label class=""blood-chip""><input type=""radio"" name=""bloodGroup"" value=""B+"">B+</label><label class=""blood-chip""><input type=""radio"" name=""bloodGroup"" value=""B-"">B-</label><label class=""blood-chip""><input type=""radio"" name=""bloodGroup"" value=""O+"">O+</label><label class=""blood-chip""><input type=""radio"" name=""bloodGroup"" value=""O-"">O-</label><label class=""blood-chip""><input type=""radio"" name=""bloodGroup"" value=""AB+"">AB+</label><label class=""blood-chip""><input type=""radio"" name=""bloodGroup"" value=""AB-"">AB-</label></div></div>
+          <div class=""field""><label>Gender</label><select name=""gender""><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+        </div>
+        <div class=""actions""><button type=""button"" class=""btn primary"" data-next>Continue</button><button type=""button"" class=""btn"" data-toast=""Google Sign-In needs a backend OAuth setup.""><i data-lucide=""chrome""></i>Google Sign-In</button></div>
+      </section>
+      <section class=""form-step"">
+        <div class=""form-grid"">
+          <div class=""field""><label>Email</label><input name=""email"" type=""email"" required></div>
+          <div class=""field""><label>Mobile number</label><input name=""mobile"" type=""tel"" placeholder=""+91"" required></div>
+          <div class=""field full""><label>OTP sent by SMS <span data-otp-timer>60s</span></label><div class=""otp-row""><input maxlength=""1""><input maxlength=""1""><input maxlength=""1""><input maxlength=""1""><input maxlength=""1""><input maxlength=""1""></div></div>
+          <div class=""field""><label>Password</label><input name=""password"" type=""password"" minlength=""6"" required><div class=""strength""><span></span></div></div>
+          <div class=""field""><label>Confirm password</label><input name=""confirmPassword"" type=""password"" minlength=""6"" required></div>
+        </div>
+        <div class=""actions""><button type=""button"" class=""btn"" data-prev>Back</button><button type=""button"" class=""btn primary"" data-next>Verify and continue</button><button type=""button"" class=""btn"" data-toast=""OTP resent to your mobile number."">Resend OTP</button></div>
+      </section>
+      <section class=""form-step"">
+        <div class=""form-grid"">
+          <div class=""field""><label>State</label><select name=""state"" data-state=""#regDistrict""><option value="""">Select state</option></select></div>
+          <div class=""field""><label>District</label><select name=""district"" id=""regDistrict""></select></div>
+          <div class=""field""><label>City</label><input name=""city""></div>
+          <div class=""field""><label>Last donation date</label><input name=""lastDonation"" type=""date""></div>
+          <div class=""field full""><label>Medical conditions</label><div class=""grid three check-list""><label><input type=""checkbox""> Diabetes</label><label><input type=""checkbox""> Hypertension</label><label><input type=""checkbox""> Recent surgery</label><label><input type=""checkbox""> Anemia</label><label><input type=""checkbox""> Medication</label><label><input type=""checkbox""> None</label></div></div>
+          <div class=""field full""><label>Upload ID proof Aadhaar/PAN</label><input type=""file""></div>
+          <label class=""field full toggle""><input type=""checkbox"" required> I consent to DPDP/GDPR aligned processing of my health and contact data.</label>
+        </div>
+        <div class=""actions""><button type=""button"" class=""btn"" data-prev>Back</button><button type=""button"" class=""btn primary"" data-next>Review</button></div>
+      </section>
+      <section class=""form-step"">
+        <div class=""grid two"" data-summary></div>
+        <div class=""security-strip""><span class=""chip"">Saved in this browser</span><span class=""chip"">OTP UI checked</span><span class=""chip"">Backend can be connected</span></div>
+        <div class=""actions""><button type=""button"" class=""btn"" data-prev>Back</button><button class=""btn primary"" type=""submit""><i data-lucide=""check-circle""></i>Complete registration</button></div>
+      </section>
+    </form>
+  </main>
+  <nav class=""bottom-nav""><a href=""index.html"">Home</a><a href=""find-blood.html"">Find</a><a class=""active"" href=""register.html"">Donate</a><a href=""dashboard.html"">Profile</a></nav>
+  <script src=""https://unpkg.com/lucide@latest""></script><script src=""app.js""></script>
+</body>
+</html>
+"
+styles.css,css,1084,2676,19102,,0,0,0,0,0,0,0,0,":root { --blood: #8b0000; --hot: #ff2d2d; --ink: #1a0a0a; --gold: #ffd700; --paper: #f5f5f5; --muted: rgba(255, 255, 255, 0.68); --glass: rgba(255, 255, 255, 0.08); --glass-strong: rgba(255, 255, 255, 0.13); --line: rgba(255, 255, 255, 0.16); --green: #21d07a; --amber: #ffcf54; --shadow: 0 22px 70px rgba(0, 0, 0, 0.45); color-scheme: dark; } * { box-sizing: border-box; } html { scroll-behavior: smooth; } body { margin: 0; min-height: 100vh; font-family: ""DM Sans"", system-ui, sans-serif; backgrou",":root {
+  --blood: #8b0000;
+  --hot: #ff2d2d;
+  --ink: #1a0a0a;
+  --gold: #ffd700;
+  --paper: #f5f5f5;
+  --muted: rgba(255, 255, 255, 0.68);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.16);
+  --green: #21d07a;
+  --amber: #ffcf54;
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: ""DM Sans"", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 45, 45, 0.22), transparent 24rem),
+    radial-gradient(circle at 88% 4%, rgba(255, 215, 0, 0.11), transparent 20rem),
+    linear-gradient(135deg, #120606 0%, #1a0a0a 48%, #070303 100%);
+  color: var(--paper);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: """";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+  z-index: -3;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  position: relative;
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px 999px 999px 34%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.5), transparent 20%),
+    radial-gradient(circle at 62% 62%, rgba(139, 0, 0, 0.55), rgba(255, 45, 45, 0.78));
+  box-shadow: 0 0 22px rgba(255, 45, 45, 0.32);
+  left: var(--x);
+  top: calc(100% + 70px);
+  opacity: 0.54;
+  animation: floatCell var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes floatCell {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), -118vh, 0) rotate(360deg);
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 76px;
+  padding: 14px clamp(18px, 4vw, 58px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(18, 6, 6, 0.74);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: ""Syne"", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  font-size: 1.25rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(255, 45, 45, 0.95), rgba(139, 0, 0, 0.72));
+  box-shadow: 0 0 32px rgba(255, 45, 45, 0.42), inset 0 0 14px rgba(255, 255, 255, 0.18);
+}
+
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 13px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition: 180ms ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--glass);
+}
+
+.bell::after {
+  content: ""3"";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--hot);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.mobile-toggle {
+  display: none;
+}
+
+.hero {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.8fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(36px, 6vw, 78px) clamp(18px, 5vw, 76px) 34px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: ""Syne"", sans-serif;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(3.1rem, 7vw, 6.7rem);
+  line-height: 0.9;
+  max-width: 940px;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+h3 {
+  font-size: 1.22rem;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 24px;
+}
+
+.hero-copy p {
+  max-width: 720px;
+  font-size: 1.1rem;
+}
+
+.cta-row,
+.toolbar,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 18px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px) perspective(600px) rotateX(4deg);
+  box-shadow: 0 16px 40px rgba(255, 45, 45, 0.22);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.btn.primary {
+  border-color: rgba(255, 45, 45, 0.68);
+  background: linear-gradient(135deg, #ff2d2d, #8b0000);
+  font-weight: 800;
+}
+
+.btn.gold {
+  border-color: rgba(255, 215, 0, 0.45);
+  color: #210606;
+  background: var(--gold);
+  font-weight: 900;
+}
+
+.hero-visual {
+  perspective: 1000px;
+}
+
+.drop-stage {
+  position: relative;
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(220px, 0.85fr);
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 45, 45, 0.2), transparent 42%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow), inset 0 0 80px rgba(255, 45, 45, 0.07);
+  transform-style: preserve-3d;
+}
+
+.big-drop {
+  width: min(100%, 340px);
+  justify-self: center;
+  filter: drop-shadow(0 0 40px rgba(255, 45, 45, 0.72));
+  animation: rotateDrop 9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes rotateDrop {
+  0%, 100% { transform: rotateY(-14deg) rotateX(8deg) translateZ(40px); }
+  50% { transform: rotateY(18deg) rotateX(-7deg) translateZ(70px); }
+}
+
+.counter-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(26, 10, 10, 0.72);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.32);
+}
+
+.counter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.counter strong {
+  font-family: ""Syne"", sans-serif;
+  font-size: 3.3rem;
+  line-height: 1;
+  color: #fff;
+}
+
+.heartbeat {
+  width: 100%;
+  height: 56px;
+  overflow: visible;
+}
+
+.heartbeat polyline {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 650;
+  stroke-dashoffset: 650;
+  animation: ecg 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 45, 45, 0.9));
+}
+
+@keyframes ecg {
+  45%, 100% { stroke-dashoffset: 0; }
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 clamp(18px, 5vw, 76px) 46px;
+}
+
+.stat,
+.glass-card,
+.metric-card,
+.hospital-card,
+.reward-card,
+.drive-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.045));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.stat {
+  padding: 18px;
+  transform: perspective(800px) translateZ(0);
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 8px;
+  font-family: ""Syne"", sans-serif;
+  font-size: 1.8rem;
+}
+
+.page {
+  width: min(1220px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 42px 0 100px;
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.glass-card {
+  padding: 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0 13px;
+  outline: none;
+}
+
+textarea {
+  min-height: 110px;
+  padding: 12px 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(255, 45, 45, 0.72);
+  box-shadow: 0 0 0 4px rgba(255, 45, 45, 0.12);
+}
+
+select option {
+  background: #1a0a0a;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.step-pill {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+.step-pill.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 45, 45, 0.8), rgba(139, 0, 0, 0.65));
+}
+
+.form-step {
+  display: none;
+}
+
+.form-step.active {
+  display: block;
+}
+
+.blood-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.blood-chip,
+.chip {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.otp-row {
+  display: grid;
+  grid-template-columns: repeat(6, 48px);
+  gap: 8px;
+}
+
+.otp-row input {
+  padding: 0;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.strength {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.strength span {
+  display: block;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--hot), var(--gold));
+}
+
+.security-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  display: none;
+  max-width: 340px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 45, 45, 0.5);
+  border-radius: 8px;
+  background: rgba(26, 10, 10, 0.88);
+  box-shadow: 0 0 34px rgba(255, 45, 45, 0.28);
+  animation: pulseToast 1.3s ease infinite;
+}
+
+@keyframes pulseToast {
+  50% { box-shadow: 0 0 44px rgba(255, 45, 45, 0.45); }
+}
+
+.toast.show {
+  display: block;
+}
+
+.auth-wrap {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  place-items: center;
+  padding: 28px 18px 90px;
+  background:
+    radial-gradient(circle at 25% 28%, rgba(255, 45, 45, 0.32), transparent 22rem),
+    radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.12), transparent 18rem);
+}
+
+.auth-card {
+  width: min(460px, 100%);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle input,
+.check-list input {
+  width: auto;
+  min-height: auto;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: calc(100vh - 76px);
+}
+
+.sidebar {
+  position: sticky;
+  top: 76px;
+  align-self: start;
+  height: calc(100vh - 76px);
+  padding: 22px;
+  border-right: 1px solid var(--line);
+  background: rgba(18, 6, 6, 0.55);
+  backdrop-filter: blur(18px);
+}
+
+.sidebar a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.dash-content {
+  padding: 32px;
+}
+
+.profile-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatar {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff2d2d, #5f0000);
+  font-family: ""Syne"", sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.badge {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(255, 45, 45, 0.22);
+  border: 1px solid rgba(255, 45, 45, 0.46);
+  box-shadow: 0 0 18px rgba(255, 45, 45, 0.26);
+  font-weight: 800;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status::before {
+  content: """";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+.status.red::before {
+  background: var(--hot);
+  box-shadow: 0 0 12px var(--hot);
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.find-layout {
+  align-items: stretch;
+}
+
+.find-help {
+  align-self: stretch;
+}
+
+.map-panel {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.045));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.map-panel[hidden] {
+  display: none;
+}
+
+.map-panel .toolbar {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+#map {
+  min-height: 530px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: #170606;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #1a0a0a;
+  color: #fff;
+}
+
+.marker-dot {
+  width: 18px;
+  height: 18px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 18px currentColor;
+}
+
+.critical { color: var(--hot); background: var(--hot); }
+.low { color: var(--amber); background: var(--amber); }
+.available { color: var(--green); background: var(--green); }
+
+.filters {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
+.segment {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.segment button {
+  border: 0;
+  color: var(--muted);
+  border-radius: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.segment button.active {
+  color: #fff;
+  background: rgba(255, 45, 45, 0.32);
+}
+
+.hospital-card {
+  padding: 18px;
+  transition: transform 180ms ease;
+}
+
+.hospital-card:hover {
+  transform: perspective(800px) rotateX(2deg) translateY(-4px);
+}
+
+.hospital-logo {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 14px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.modal.open {
+  display: grid;
+}
+
+.modal .glass-card {
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.switch input {
+  appearance: none;
+  width: 54px;
+  height: 30px;
+  min-height: 30px;
+  border-radius: 999px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  transition: 180ms ease;
+}
+
+.switch input::before {
+  content: """";
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 180ms ease;
+}
+
+.switch input:checked {
+  background: var(--hot);
+}
+
+.switch input:checked::before {
+  transform: translateX(24px);
+}
+
+.preview {
+  border-left: 4px solid #25d366;
+}
+
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metric-card {
+  padding: 18px;
+}
+
+.metric-card strong {
+  display: block;
+  font-family: ""Syne"", sans-serif;
+  font-size: 2rem;
+  margin-top: 8px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 26px clamp(18px, 5vw, 76px);
+  border-top: 1px solid var(--line);
+  background: rgba(5, 2, 2, 0.74);
+  color: var(--muted);
+}
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .nav {
+    position: fixed;
+    inset: 76px 16px auto 16px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(18, 6, 6, 0.96);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .mobile-toggle {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--glass);
+    color: #fff;
+  }
+
+  .hero,
+  .map-layout,
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .drop-stage {
+    min-height: 440px;
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .stats-bar,
+  .grid.four,
+  .grid.three,
+  .admin-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .dash-content {
+    padding: 22px 18px 92px;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(18, 6, 6, 0.88);
+    backdrop-filter: blur(18px);
+  }
+
+  .bottom-nav a {
+    min-height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .bottom-nav a.active {
+    color: #fff;
+    background: rgba(255, 45, 45, 0.25);
+  }
+}
+
+@media (max-width: 680px) {
+  .header {
+    min-height: 68px;
+    padding: 11px 14px;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  .page-head,
+  .profile-card {
+    align-items: start;
+    flex-direction: column;
+    display: flex;
+  }
+
+  .form-grid,
+  .grid.two,
+  .stats-bar,
+  .grid.four,
+  .grid.three,
+  .admin-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .blood-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .otp-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .otp-row input {
+    min-width: 0;
+  }
+
+  #map {
+    min-height: 68vh;
+  }
+}
+"
